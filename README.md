@@ -1,270 +1,304 @@
 # Artificial Intelligence in Retail and E-commerce: Transforming Customer Experience
 
-[![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](https://www.python.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.40%2B-FF4B4B.svg)](https://streamlit.io/)
-[![Scikit-Learn](https://img.shields.io/badge/scikit--learn-1.4%2B-orange.svg)](https://scikit-learn.org/)
-[![XGBoost](https://img.shields.io/badge/XGBoost-Supported-green.svg)](https://xgboost.readthedocs.io/)
-[![SQLite](https://img.shields.io/badge/Database-SQLite3-003B57.svg)](https://sqlite.org/)
-[![Academic Project](https://img.shields.io/badge/Academic-Research%20Paper%20Implementation-purple.svg)]()
+[![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.38%2B-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-1.5%2B-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![XGBoost](https://img.shields.io/badge/XGBoost-2.0%2B-189AB4)](https://xgboost.readthedocs.io/)
+[![Plotly](https://img.shields.io/badge/Plotly-Interactive%20Analytics-3F4F75?logo=plotly&logoColor=white)](https://plotly.com/)
+[![SQLite](https://img.shields.io/badge/Database-SQLite3-003B57?logo=sqlite&logoColor=white)](https://sqlite.org/)
 
-> **Academic Project Reference:**  
-> R N Prajapati, Prashant Kumar, Aditya Prasad, Mayank Rai, Sunny Kumar, and Gaurav Kumar,  
-> *"Artificial Intelligence in Retail and E-commerce: Transforming Customer Experience,"*  
-> Department of Mathematics & Department of Computer Science and Engineering, Chandigarh University, Mohali, India.  
-> Included in `research/research_paper.pdf`.
+> **RetailMind AI** — A full-stack, modular AI-powered Retail & E-Commerce Intelligence Platform built in Python and Streamlit, implementing and extending the research framework proposed by **R N Prajapati, Prashant Kumar, Aditya Prasad, Mayank Rai, Sunny Kumar, and Gaurav Kumar (2024)**, *Chandigarh University, Mohali, India*.
 
 ---
 
-## 📖 Executive Summary
+## 📋 Table of Contents
+- [Project Overview](#-project-overview)
+- [Problem Statement & Objectives](#-problem-statement--objectives)
+- [Key Features](#-key-features)
+- [Technology Stack](#-technology-stack)
+- [System Architecture](#-system-architecture)
+- [AI & ML Methodology](#-ai--ml-methodology)
+- [Dataset Description](#-dataset-description)
+- [Application Screenshots](#-application-screenshots)
+- [Folder Structure](#-folder-structure)
+- [Local Setup & Execution](#-local-setup--execution)
+- [Testing & Verification](#-testing--verification)
+- [Deployment Readiness & Hosting Guide](#-deployment-readiness--hosting-guide)
+- [Limitations & Future Enhancements](#-limitations--future-enhancements)
+- [Research References](#-research-references)
+- [Developer & Support](#-developer--support)
 
-This repository delivers a complete, modular, and professional academic prototype implementing the holistic AI system proposed by Prajapati et al. (2024). The system addresses three critical research gaps in retail AI:
-1. **Unification of Siloed Services**: Integrating personalized recommendations, conversational support, and dynamic pricing on a coordinated data platform.
-2. **Ethical AI & Customer Trust**: Implementing explicit price surge ceilings, floor bounds, essential goods exemptions, and transparent Explainable AI (XAI) justifications to protect consumer welfare.
-3. **Hybrid AI Methodology**: Demonstrating how ensembling complementary predictive models (Logistic Regression, Random Forest, and XGBoost) produces balanced classification performance for consumer purchase intent.
+---
+
+## 📖 Project Overview
+
+Modern e-commerce platforms frequently suffer from fragmented AI tooling—recommendation engines, support assistants, pricing rules, and conversion analytics often operate in disconnected silos without shared state or ethical guardrails.
+
+**RetailMind AI** unifies these capabilities into a single, cohesive SaaS analytics and simulation platform backed by an embedded SQLite relational database (`data/retail_ecommerce.db`), modular Python AI/ML services (`src/`), and an 8-view interactive Streamlit workspace (`app.py`).
+
+---
+
+## 🎯 Problem Statement & Objectives
+
+### Problem Statement
+Retailers face high cart abandonment, generic non-explainable product suggestions, slow order-support resolution, and pricing volatility that risks eroding consumer trust when optimization lacks fairness bounds.
+
+### Core Objectives
+1. **Unified Retail Intelligence**: Connect catalog inventory, customer profiles, orders, behavioral interactions, and pricing logs through a single relational data layer.
+2. **Explainable Personalization**: Combine content-based TF-IDF similarity with collaborative behavioral signals and human-readable Explainable AI (XAI) justifications.
+3. **Grounded Conversational Support**: Provide local NLU customer assistance backed by live SQLite order tracking, product search, and persistent support ticket escalation—without relying on paid external LLM APIs or fabricating capabilities.
+4. **Ethical Dynamic Pricing**: Optimize prices using demand, scarcity, sales velocity, ratings, and competitor benchmarks while enforcing hard surge ceilings (`+25%`), markdown floors (`-20%`), supplier cost protection, essential-goods exemptions, and zero demographic discrimination.
+5. **Honest ML Benchmarking**: Train and evaluate Logistic Regression, Random Forest, XGBoost, and a Soft-Voting Hybrid Ensemble with reproducible train/test splits, clearly separating published paper results from independent experimental metrics.
+
+---
+
+## ✨ Key Features
+
+| Module | Capabilities |
+|---|---|
+| **🏠 Home Dashboard** | Executive KPI strip (40 SKUs, 250 customers, 150 orders, gross revenue, low-stock alerts), monthly revenue trend, category share, recent transactions, AI-generated operational insights, quick module navigation, and developer support card |
+| **🎯 AI Product Recommender** | Personalized shopper mode + guest mode, TF-IDF keyword/semantic search, category/budget/rating/stock filters, adjustable fusion weights, Explainable AI (XAI) breakdowns, and Product-to-Product similarity tab |
+| **💬 AI Customer Support** | Local NLU intent engine (`ORD-XXXX` tracking, `CUST-XXXX` history, live catalog search, 30-day returns, shipping, UPI/EMI payments, cancellations), persistent chat logging, and SQLite-backed Support Ticket creation & queue |
+| **📈 Dynamic Pricing Engine** | Multi-signal price calculator (demand, stock scarcity, competitor gap, rating & 30-day velocity), surge/floor ethical guardrails, essential-goods surge block, demand elasticity curve, portfolio batch audit, and SQLite pricing audit logs |
+| **🤖 Purchase Intent Prediction** | Real-time conversion probability simulator across all 4 models + stratified 80/20 evaluation dashboard (Accuracy, Precision, Recall, F1, ROC-AUC, ROC curves, confusion matrices, classification reports, feature importances) |
+| **📊 Retail Analytics** | Interactive date-range, category, and loyalty-tier filters; monthly revenue trends; category performance; top 10 products; payment mix; RFM-style customer value segmentation; inventory health classification; CSV/JSON report downloads |
+| **📑 Research & Model Audit** | Side-by-side comparison separating **Published Paper Benchmarks (Table I)** from **Independent Synthetic Experimental Results**, plus a systematic paper-vs-implementation audit |
+| **🗄️ Data & Inventory Explorer** | Interactive SQLite inspector across Products, Customers, Orders, Transactions, Pricing Audit Logs, and Support Tickets |
+
+---
+
+## 🛠️ Technology Stack
+
+- **Frontend & Dashboard**: Python `3.12`, `Streamlit >= 1.38.0`, `Plotly >= 5.22.0`
+- **Data & Persistence**: `SQLite3` (embedded relational DBMS), `Pandas >= 2.2.0`, `NumPy >= 1.26.0`
+- **Machine Learning & NLP**: `scikit-learn >= 1.5.0` (TF-IDF Vectorizer, Cosine Similarity, StandardScaler, Logistic Regression, Random Forest, Soft VotingClassifier), `XGBoost >= 2.0.0`, `joblib >= 1.4.0`
+- **Testing & QA**: `pytest >= 8.0.0`, `unittest`, `streamlit.testing.v1.AppTest`
 
 ---
 
 ## 🏛️ System Architecture
 
-The application adheres directly to the **Four-Layer Architecture** described in Section III (Figure 1) of the research paper:
+The application implements the **Four-Layer Architecture** described in Section III of Prajapati et al. (2024):
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│  Layer 1: Hardware & Data Acquisition Layer                            │
-│  • Point of Sale (POS), Web & Mobile Clients                           │
-│  • Captures clicks, searches, cart actions, views, purchases, queries  │
-└───────────────────────────────────┬────────────────────────────────────┘
-                                    │
-┌───────────────────────────────────▼────────────────────────────────────┐
-│  Layer 2: Cloud & Database Storage Layer (SQLite DBMS)                 │
-│  • Relational schema: Products, Customers, Orders, Transactions, Logs  │
-│  • Audit trail for dynamic pricing and multi-turn conversations        │
-└───────────────────────────────────┬────────────────────────────────────┘
-                                    │
-┌───────────────────────────────────▼────────────────────────────────────┐
-│  Layer 3: AI and Machine Learning Intelligence Layer                   │
-│  ├── A. Personalized Recommender: TF-IDF Content + Collab + XAI        │
-│  ├── B. Conversational AI Engine: Local NLU + DB Order Tracking        │
-│  ├── C. Dynamic Pricing Engine: Demand + Scarcity + Fairness Bounds    │
-│  └── D. Comparative ML Suite: LR, RF, XGBoost & Proposed Hybrid Model  │
-└───────────────────────────────────┬────────────────────────────────────┘
-                                    │
-┌───────────────────────────────────▼────────────────────────────────────┐
-│  Layer 4: User Interface & Application Layer                           │
-│  • Modern Streamlit Analytics Dashboard (7 Interactive Views)          │
-│  • Interactive Plotly visual charts, confusion matrices, and metrics   │
-└────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    L1["Layer 1: Data Acquisition & Simulation<br/>(Catalog SKUs, User Sessions, Clicks/Carts, Order Events)"]
+    L2["Layer 2: Relational Storage Layer (SQLite DBMS)<br/>(products, customers, orders, transactions, interactions, pricing_logs, chat_logs, support_tickets)"]
+    L3A["Hybrid Recommender<br/>(TF-IDF + Collab + XAI)"]
+    L3B["Local NLU Support<br/>(Intents + Order Lookup + Tickets)"]
+    L3C["Dynamic Pricing Engine<br/>(Elasticity + Ethical Guardrails)"]
+    L3D["Purchase Intent ML<br/>(LR, RF, XGBoost, Hybrid Voting)"]
+    L4["Layer 4: Streamlit SaaS Dashboard<br/>(8 Interactive Views, Plotly Charts, CSV/JSON Exports)"]
+
+    L1 --> L2
+    L2 --> L3A
+    L2 --> L3B
+    L2 --> L3C
+    L2 --> L3D
+    L3A --> L4
+    L3B --> L4
+    L3C --> L4
+    L3D --> L4
 ```
 
 ---
 
-## 🚀 Core AI Subsystems
+## 🔬 AI & ML Methodology
 
-### 1. Personalized Product Recommendation (Section IV-B)
-- **Hybrid Architecture**: Combines **Content-Based Filtering** (TF-IDF vectorization of product names, categories, brands, descriptions, and tags with Cosine Similarity) with **Collaborative Behavioral Signals** (historical customer category affinities, repeat purchase frequency, and social proof ratings).
-- **Hard Constraints**: Strictly respects user-defined budget boundaries and stock availability.
-- **Explainable AI (XAI)**: Generates clear, human-understandable justification bullets for every recommended product (e.g., *"Category Match: 95% alignment with preferred category Electronics"*, *"Budget Fit: ₹3,499 fits comfortably within your ₹5,000 budget"*, *"Customer Favorite: 4.8★ with 310+ verified reviews"*).
-- **Cold-Start Resilience**: Seamlessly supports both logged-in registered shoppers with historical profiles and guest visitors.
+### Purchase Intent Classification Pipeline (`src/train_models.py`)
+- **Dataset**: `data/synthetic_model_data.csv` (`3,200` customer session records, `11` behavioral/transactional features, `55.34%` positive conversion rate).
+- **Validation Protocol**: Stratified `80%` Train (`2,560`) / `20%` Test (`640`) split with fixed `random_state=42`.
+- **Models Evaluated**:
+  1. **Logistic Regression**: `StandardScaler` + L2-regularized `LogisticRegression`
+  2. **Random Forest**: `RandomForestClassifier(n_estimators=180, max_depth=10, min_samples_leaf=4)`
+  3. **XGBoost**: `XGBClassifier(n_estimators=160, max_depth=4, learning_rate=0.06, subsample=0.85)`
+  4. **Proposed Hybrid AI Model**: `VotingClassifier(voting="soft", weights=[1.2, 1.0, 1.2])` combining LR + RF + XGBoost.
 
-### 2. Conversational AI Customer Support (Section IV-B)
-- **Zero Paid APIs**: Fully functional locally without requiring OpenAI, Anthropic, or external API keys.
-- **Local NLU Intent Engine**: Classifies intents across:
-  - **Order Tracking**: Recognizes order IDs (e.g., `ORD-1001` through `ORD-1150`) and queries the SQLite database in real time for item details, shipment statuses, carrier tracking numbers, and delivery dates.
-  - **Product Inquiries**: Searches the live product catalog for matching keywords, prices, and stock counts.
-  - **Store Policies**: Resolves detailed questions regarding shipping tiers, 30-day return policies, refund processes, payment options (UPI/Cards/COD), and cancellations.
-  - **Human Escalation**: Provides seamless escalation pathways with ticket generation.
-- **Context Preservation**: Retains multi-turn conversation history in session and logs interactions to the database.
+### Research Integrity: Paper Benchmarks vs. Experimental Results
+The published paper (Prajapati et al., 2024, Table I) evaluated models on a proprietary, undisclosed dataset. To preserve strict academic integrity, **this repository never hardcodes or fabricates scores to match the paper**:
 
-### 3. Adaptive Dynamic Pricing & Fairness Safeguards (Section IV-B & VII-B)
-- **Multi-Signal Pricing Formulation**:
-  $$\text{Adjustment} = \Delta_{demand} + \Delta_{scarcity} + \Delta_{competitor} + \Delta_{rating}$$
-  $$P_{raw} = P_{base} \times (1 + \text{Adjustment})$$
-- **Ethical Fairness Safeguards**:
-  - **Surge Ceiling**: Strict cap (default +25%) prevents price gouging during peak shopping hours.
-  - **Floor Price Bound**: Capped markdown (default -20%) protects supplier and seller margins.
-  - **Essential Goods Protection**: Products tagged as `is_essential` (e.g. water bottles, air purifiers, healthcare items) are strictly exempted from surge pricing.
-  - **Non-Discrimination Policy**: No sensitive demographic traits (gender, age, location) are ever factored into pricing calculations.
-- **Explainability & Simulation**: Deconstructs every rupee adjustment transparently and simulates dynamic price curves across demand indices.
+| Model | Paper Accuracy (Table I) | Experimental Accuracy (Synthetic) | Experimental Precision | Experimental Recall | Experimental F1 | Experimental ROC-AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| **Logistic Regression** | 89.4% | 81.41% | 83.67% | 82.49% | 83.07% | 87.86% |
+| **Random Forest** | 93.1% | 80.16% | 81.27% | 83.33% | 82.29% | 87.91% |
+| **XGBoost** | 95.0% | 80.62% | 81.94% | 83.33% | 82.63% | 88.34% |
+| **Proposed Hybrid AI Model** | **96.7%** | 81.09% | 82.63% | 83.33% | 82.98% | **88.62%** |
 
 ---
 
-## 🔬 Machine Learning Implementation & Evaluation
+## 🗄️ Dataset Description
 
-Following the experimental methodology of the research paper (Section VI-A), we implement, train, and compare four supervised learning models for **Customer Purchase Intent Classification**:
-
-1. **Logistic Regression**: Scaled feature pipeline with L2 regularization.
-2. **Random Forest Classifier**: Ensemble of 150 bagged decision trees with feature importance extraction.
-3. **XGBoost Classifier**: Gradient boosted decision trees using `xgboost.XGBClassifier` (with `HistGradientBoostingClassifier` fallback if unavailable).
-4. **Proposed Hybrid AI Model**: An actual multi-model ensemble combining Logistic Regression, Random Forest, and XGBoost using soft probability voting (`VotingClassifier`).
-
-### Comparative Evaluation Metrics
-All models are evaluated on a stratified 80/20 train/test split (random seed 42) using:
-- **Accuracy**
-- **Precision**
-- **Recall**
-- **F1-Score**
-- **ROC-AUC**
-- **Confusion Matrices (True Positives, False Positives, True Negatives, False Negatives)**
-- **Per-class Classification Reports**
+All included data is **clearly labelled synthetic demonstration data** generated deterministically by `src/generate_demo_data.py` (`seed=42`):
+- **`products`** (`40` rows): 6 retail categories (*Electronics, Fashion, Home & Kitchen, Health & Wellness, Beauty & Personal Care, Sports & Fitness*), base/cost/competitor prices, stock counts, ratings, review counts, and `is_essential` flags.
+- **`customers`** (`250` rows): Customer profiles across Bronze, Silver, Gold, and Platinum tiers with preferred categories, budgets, and lifetime spend.
+- **`orders`** (`150` rows): Trackable orders (`ORD-1001`–`ORD-1150`) with carrier, tracking numbers, and delivery statuses.
+- **`transactions`** (`800` rows): 12-month historical transaction log across payment methods and device channels.
+- **`interactions`** (`1,500` rows): View, click, cart, and purchase signals powering collaborative filtering.
+- **`synthetic_model_data`** (`3,200` rows): Session behavior dataset for ML purchase intent prediction.
 
 ---
 
-## 📊 Research Paper vs. Experimental Results
+## 📸 Application Screenshots
 
-### Research Integrity Statement
-The research paper (Prajapati et al., 2024) reports metrics obtained on a proprietary, unpublished dataset. In compliance with strict academic integrity:
-1. **Paper-Reported Results** are shown directly as reported in Table I of the paper.
-2. **Our Experimental Results** are independently measured and calculated from the training pipeline on our synthetic demonstration dataset.
-3. **No fabricated results**: Results are not hardcoded or forced to match the paper's values.
+All screenshots below were captured directly from the live running Streamlit application (`http://localhost:8501`):
 
-| Model Architecture | Paper Accuracy | Our Accuracy | Paper F1-Score | Our F1-Score | Paper Precision | Our Precision | Paper Recall | Our Recall |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **Logistic Regression** | 89.4% | **72.97%** | 88.3% | **70.63%** | 88.7% | **74.02%** | 87.9% | **67.53%** |
-| **Random Forest** | 93.1% | **69.53%** | 92.4% | **66.55%** | 92.6% | **70.55%** | 92.2% | **62.99%** |
-| **XGBoost** | 95.0% | **68.59%** | 94.3% | **65.99%** | 94.5% | **68.90%** | 94.1% | **63.31%** |
-| **Proposed Hybrid AI Model** | **96.7%** | **70.31%** | **96.0%** | **68.12%** | **96.2%** | **70.49%** | **95.9%** | **65.91%** |
+### Home Dashboard & Executive KPIs
+![Home Dashboard](docs/screenshots/home_dashboard.png)
 
-*Note: Differences stem from dataset variance, sample size, feature space dimensions, and noise characteristics. The Proposed Hybrid Model demonstrates improved recall and balanced decision boundaries compared to individual non-linear models.*
+### AI Product Recommendation Engine (Explainable AI)
+![AI Product Recommender](docs/screenshots/product_recommender.png)
+
+### Conversational AI Customer Support & Order Tracking
+![AI Customer Support Chatbot](docs/screenshots/ai_chatbot.png)
+
+### Adaptive Dynamic Pricing & Ethical Guardrails
+![Dynamic Pricing Engine](docs/screenshots/dynamic_pricing.png)
+
+### Interactive Retail Analytics
+![Retail Analytics](docs/screenshots/retail_analytics.png)
+
+### Machine Learning Model Evaluation
+![ML Model Evaluation](docs/screenshots/ml_evaluation.png)
 
 ---
 
-## 📁 Repository Structure
+## 📁 Folder Structure
 
 ```text
-AI_Retail_Ecommerce_Antigravity_Starter/
-├── app.py                      # Main Streamlit dashboard (7 interactive pages)
-├── requirements.txt            # Project dependencies
-├── README.md                   # Complete academic documentation & run guide
-├── ANTIGRAVITY_PROMPT.md       # Research specification & compliance rubric
-├── research/
-│   └── research_paper.pdf      # Original research paper (Prajapati et al., 2024)
+.
+├── .env.example                    # Environment configuration template (no secrets)
+├── .gitignore                      # Excludes .venv, caches, .env, runtime logs
+├── .streamlit/
+│   └── config.toml                 # SaaS theme & headless server configuration
+├── app.py                          # Main Streamlit application (8 interactive pages)
+├── requirements.txt                # Python dependencies
+├── README.md                       # Project documentation
 ├── src/
-│   ├── database.py             # SQLite DBMS schema, connections, and transactional queries
-│   ├── generate_demo_data.py   # Synthetic data generator & SQLite database seeder
-│   ├── recommender.py          # Hybrid recommendation engine with Explainable AI (XAI)
-│   ├── chatbot.py              # Local conversational AI support engine & order tracker
-│   ├── dynamic_pricing.py      # Adaptive pricing engine with ethical fairness guardrails
-│   ├── train_models.py         # Supervised ML training pipeline (LR, RF, XGB, Hybrid)
-│   ├── evaluation.py           # Evaluation visualizers, confusion matrices & Plotly charts
-│   └── services.py             # Unified facade interface maintaining backwards compatibility
+│   ├── __init__.py
+│   ├── config.py                   # Centralized settings, env loader & developer metadata
+│   ├── database.py                 # SQLite DBMS schema, queries, logs & support tickets
+│   ├── generate_demo_data.py       # Deterministic synthetic dataset generator & DB seeder
+│   ├── recommender.py              # Hybrid TF-IDF + collaborative recommender with XAI
+│   ├── chatbot.py                  # Local NLU support assistant & order lookup
+│   ├── dynamic_pricing.py          # Multi-signal pricing engine with ethical safeguards
+│   ├── train_models.py             # ML training pipeline (LR, RF, XGBoost, Hybrid)
+│   ├── evaluation.py               # Paper vs experimental comparisons & Plotly charts
+│   ├── analytics.py                # KPIs, RFM segmentation, inventory health & insights
+│   └── ui_components.py            # Shared SaaS UI cards, styles & persistent footer
 ├── tests/
-│   └── test_all.py             # Automated unit & integration test suite (23 tests)
-├── data/
-│   ├── retail_ecommerce.db     # SQLite relational database
-│   ├── products.csv            # 40 products across 6 retail categories
-│   ├── customers.csv           # 250 customer profiles with loyalty tiers
-│   ├── orders.csv              # 150 trackable orders
-│   ├── transactions.csv        # 800 historical purchase transactions
-│   ├── interactions.csv        # 1500 behavioral interaction records
-│   └── synthetic_model_data.csv# 3200 ML samples for purchase intent prediction
-├── models/                     # Serialized trained models (*.joblib)
-└── reports/                    # JSON evaluation reports & confusion matrices
+│   ├── __init__.py
+│   └── test_all.py                 # Automated unit & integration tests
+├── data/                           # Seeded SQLite database & CSV datasets
+├── models/                         # Serialized trained joblib models
+├── reports/                        # Evaluation JSON metrics, ROC & confusion matrices
+└── docs/
+    └── screenshots/                # Live screenshots captured from the running app
 ```
 
 ---
 
-## ⚙️ Installation and Setup
+## ⚙️ Local Setup & Execution
 
-### 1. Prerequisites
-- Python 3.10, 3.11, or 3.12 installed
-- Windows PowerShell, macOS Terminal, or Linux Bash
+### 1. Clone the Repository
+```bash
+git clone https://github.com/prashantkumardeveloper/Artificial_Intelligence_in_Retail_and_E_commerce__Transforming_Customer_Experience-.git
+cd Artificial_Intelligence_in_Retail_and_E_commerce__Transforming_Customer_Experience-
+```
 
-### 2. Environment Setup (Windows PowerShell)
-
+### 2. Create & Activate Virtual Environment
+**Windows (PowerShell):**
 ```powershell
-# 1. Clone or navigate to the project directory
-cd D:\cod\AI_Retail_Ecommerce_Antigravity_Starter
-
-# 2. Create and activate a virtual environment
-py -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-
-# 3. Install dependencies
 pip install -r requirements.txt
 ```
 
-*Note: If PowerShell execution policy restricts script execution, run:*
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
+**macOS / Linux:**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-### 3. Generate Data and Seed Database
-
-```powershell
-python src\generate_demo_data.py
+### 3. Configure Environment Variables (Optional)
+```bash
+cp .env.example .env
 ```
-*Creates the SQLite database (`data/retail_ecommerce.db`) with 40 products, 250 customers, 150 orders, 800 transactions, 1,500 interactions, and 3,200 ML samples.*
+All defaults work out-of-the-box for local execution with zero API keys required.
 
-### 4. Train and Evaluate Machine Learning Models
-
-```powershell
-python src\train_models.py
+### 4. Seed Database & Train ML Models
+*(Also runs automatically on first launch if `AUTO_SEED_DEMO_DATA=true` and `AUTO_TRAIN_MODELS=true`)*
+```bash
+python -m src.generate_demo_data
+python -m src.train_models
 ```
-*Trains Logistic Regression, Random Forest, XGBoost, and the Proposed Hybrid Model. Saves models to `models/` and evaluation metrics to `reports/`.*
 
-### 5. Run Automated Tests
-
-```powershell
-python tests\test_all.py
-```
-*Executes all 23 unit tests verifying database queries, recommendations, chatbot intents, pricing fairness, and evaluation metrics.*
-
-### 6. Launch the Streamlit Analytics Application
-
-```powershell
+### 5. Launch the Application
+```bash
 streamlit run app.py
 ```
-*Open your web browser and navigate to `http://localhost:8501`.*
+Open your browser at `http://localhost:8501`.
 
 ---
 
-## 🎯 Evaluator Demonstration Guide (5–10 Minute Viva Script)
+## 🧪 Testing & Verification
 
-For undergraduate students presenting this project to an evaluator, follow this structured walkthrough:
+Run the automated test suite (`7` end-to-end unit and integration tests covering config/branding, SQLite queries/tickets, recommender XAI, chatbot intents, pricing fairness guardrails, ML training/inference, and analytics):
+```bash
+pytest -v
+```
 
-1. **Introduction (1 minute)**:
-   - State the project title: *"Artificial Intelligence in Retail and E-commerce: Transforming Customer Experience"*.
-   - Cite the paper by Prajapati et al. (Chandigarh University, 2024).
-   - Open the **Home Dashboard** and highlight the 4-layer architecture diagram.
-
-2. **Personalized Product Recommendation (2 minutes)**:
-   - Navigate to **Personalized Recommendation**.
-   - Select a sample customer (e.g. *Aarav Sharma — Gold Tier, Prefers Electronics*).
-   - Point out how the customer's historical category purchases influence the rankings.
-   - Adjust the budget slider and show how the system strictly respects budget constraints.
-   - **Crucial Point**: Show the green **Explainable AI (XAI)** box beneath each product card explaining *why* it was recommended.
-
-3. **Conversational AI Customer Support (2 minutes)**:
-   - Navigate to **Conversational AI Support**.
-   - Click the prompt chip **"Track ORD-1002"** (or type any order ID like `ORD-1005`).
-   - Demonstrate that the bot retrieves the actual customer order details, tracking number, and live status directly from the SQLite database.
-   - Ask about policy: *"What is your 30-day return policy?"* or search products: *"Do you have wireless headphones?"*.
-   - Mention that this runs 100% locally with zero paid API costs.
-
-4. **Adaptive Dynamic Pricing & Fairness Safeguards (2 minutes)**:
-   - Navigate to **Adaptive Dynamic Pricing**.
-   - Pick a product (e.g. *Apex Chrono Pro Smartwatch*).
-   - Drag the **Demand Index slider** from 0.50 to 0.95: show the suggested price increase.
-   - Drag **Stock Units** down to 3: show the low-stock scarcity premium.
-   - **Crucial Ethical Point**: Toggle **"Mark as Essential Item"** and show that the fairness guardrail immediately overrides the surge, enforcing a zero price increase on essential goods.
-
-5. **Machine Learning & Research Results Comparison (2 minutes)**:
-   - Navigate to **ML Model Evaluation**: Show the interactive side-by-side metric charts, confusion matrices, and feature importance drivers.
-   - Navigate to **Research vs. Experimental Results**: Show the comparison table separating the paper's reported values from our independently measured values. Explain why academic integrity requires distinguishing synthetic demo results from proprietary published claims.
+Verify Python bytecode compilation across all source and test files:
+```bash
+python -m compileall app.py src tests
+```
 
 ---
 
-## ⚠️ Known Limitations & Future Work
+## 🚀 Deployment Readiness & Hosting Guide
 
-As noted in Section VII-B of the research paper:
-- **Dataset Scope**: The current dataset is synthetic demonstration data. Future extensions should incorporate production clickstream logs.
-- **Deep Reinforcement Learning**: The dynamic pricing engine currently uses multi-factor elasticity equations with ethical bounds; transitioning to multi-agent Deep Q-Networks (DQN) represents a future extension.
-- **Multimodal AI**: Integrating visual computer vision search (product images) and speech-to-text voicebots.
-- **Federated & Privacy-Preserving Learning**: Implementing differential privacy for cross-retailer consumer analytics.
+> **Note:** Deployment is intentionally deferred for future release. Do not deploy directly to Vercel's standard serverless runtime—Vercel is built for Node.js/Edge and static frontends, whereas **this project is a stateful Python + Streamlit + SQLite + XGBoost application**.
+
+### Recommended Hosting Platforms for Streamlit
+1. **Streamlit Community Cloud (Fastest Free Option)**
+   - Connect this GitHub repository, set main file path to `app.py`, and select Python `3.12`.
+2. **Render / Railway / Fly.io (Web Service)**
+   - Start command: `streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true`
+3. **Containerized Deployment (Google Cloud Run / AWS ECS / Azure Container Apps)**
+   - Package with Python `3.12-slim`, install `requirements.txt`, expose port `8501`, and mount persistent storage (or point `DATABASE_PATH` to a managed volume/PostgreSQL migration for multi-instance production).
+
+### Environment Variables (`.env.example`)
+| Variable | Default | Purpose |
+|---|---|---|
+| `APP_ENV` | `development` | Runtime environment identifier |
+| `DATABASE_PATH` | `data/retail_ecommerce.db` | SQLite database file location |
+| `MODELS_DIR` | `models` | Serialized `.joblib` models directory |
+| `REPORTS_DIR` | `reports` | Evaluation JSON reports directory |
+| `AUTO_SEED_DEMO_DATA` | `true` | Auto-seed database if tables are empty |
+| `AUTO_TRAIN_MODELS` | `true` | Auto-train ML pipeline if reports are missing |
+| `ML_RANDOM_SEED` | `42` | Reproducible train/test split seed |
+| `DEVELOPER_NAME` / `EMAIL` / `PHONE` | Prashant Kumar | Centralized support & footer branding |
 
 ---
 
-## 📜 License & Acknowledgements
+## ⚠️ Limitations & Future Enhancements
 
-Developed as an educational implementation of the research paper *"Artificial Intelligence in Retail and E-commerce: Transforming Customer Experience"* (Prajapati et al., 2024). Free for academic and demonstration purposes.
+- **Synthetic Data Scope**: Current metrics and catalog transactions use generated demonstration data; production deployments should connect to live e-commerce POS/clickstream pipelines and migrate SQLite to PostgreSQL.
+- **Dynamic Pricing Algorithm**: Currently uses transparent multi-factor elasticity equations with hard ethical caps rather than online Multi-Agent Deep Q-Networks (DQN).
+- **Local NLU Chatbot**: Deterministic intent + SQLite retrieval ensures zero hallucination and zero API cost; optional `OPENAI_API_KEY` / `GEMINI_API_KEY` slots in `.env.example` allow future RAG/LLM upgrades.
+- **Future Enhancements**: Real-time Kafka/webhook event ingestion, visual similarity search via CLIP embeddings, and A/B experimentation telemetry.
+
+---
+
+## 📚 Research References
+
+- R N Prajapati, Prashant Kumar, Aditya Prasad, Mayank Rai, Sunny Kumar, and Gaurav Kumar (2024). *"Artificial Intelligence in Retail and E-commerce: Transforming Customer Experience"*. Department of Mathematics & Department of Computer Science and Engineering, Chandigarh University, Mohali, India.
+
+---
+
+## 👨‍💻 Developer & Support
+
+- **Developer**: **Prashant Kumar**
+- **Email**: [developer.prashant.kumar@gmail.com](mailto:developer.prashant.kumar@gmail.com)
+- **Mobile**: [+91 8102985206](tel:+918102985206)
+- **GitHub Repository**: [Artificial_Intelligence_in_Retail_and_E_commerce__Transforming_Customer_Experience-](https://github.com/prashantkumardeveloper/Artificial_Intelligence_in_Retail_and_E_commerce__Transforming_Customer_Experience-)
