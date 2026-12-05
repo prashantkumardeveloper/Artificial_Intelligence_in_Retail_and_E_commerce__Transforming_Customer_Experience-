@@ -7,7 +7,7 @@
 [![Plotly](https://img.shields.io/badge/Plotly-Interactive%20Analytics-3F4F75?logo=plotly&logoColor=white)](https://plotly.com/)
 [![SQLite](https://img.shields.io/badge/Database-SQLite3-003B57?logo=sqlite&logoColor=white)](https://sqlite.org/)
 
-> **RetailMind AI** — A full-stack, modular AI-powered Retail & E-Commerce Intelligence Platform built in Python and Streamlit, implementing and extending the research framework proposed by **R N Prajapati, Prashant Kumar, Aditya Prasad, Mayank Rai, Sunny Kumar, and Gaurav Kumar (2024)**, *Chandigarh University, Mohali, India*.
+> **RetailMind AI** — A full-stack, modular AI-powered Retail & E-Commerce Intelligence Platform built in Python and Streamlit.
 
 ---
 
@@ -290,9 +290,6 @@ python -m compileall app.py src tests
 
 ---
 
-## 📚 Research References
-
-- R N Prajapati, Prashant Kumar, Aditya Prasad, Mayank Rai, Sunny Kumar, and Gaurav Kumar (2024). *"Artificial Intelligence in Retail and E-commerce: Transforming Customer Experience"*. Department of Mathematics & Department of Computer Science and Engineering, Chandigarh University, Mohali, India.
 
 ---
 
