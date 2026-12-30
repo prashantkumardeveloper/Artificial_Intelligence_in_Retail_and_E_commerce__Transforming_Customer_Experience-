@@ -6,12 +6,30 @@
 [![XGBoost](https://img.shields.io/badge/XGBoost-2.0%2B-189AB4)](https://xgboost.readthedocs.io/)
 [![Plotly](https://img.shields.io/badge/Plotly-Interactive%20Analytics-3F4F75?logo=plotly&logoColor=white)](https://plotly.com/)
 [![SQLite](https://img.shields.io/badge/Database-SQLite3-003B57?logo=sqlite&logoColor=white)](https://sqlite.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-15.5-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?logo=vercel&logoColor=white)](https://retailmind-ai-nine.vercel.app)
 
-> **RetailMind AI** — A full-stack, modular AI-powered Retail & E-Commerce Intelligence Platform built in Python and Streamlit.
+[![Live Demo](https://img.shields.io/badge/🚀%20Live%20Demo-Visit%20RetailMind%20AI-2563EB?style=for-the-badge&logo=vercel&logoColor=white)](https://retailmind-ai-nine.vercel.app)
+
+> **RetailMind AI** — A full-stack, modular AI-powered Retail & E-Commerce Intelligence Platform featuring a **live Vercel production web app** (`web/`, Next.js + TypeScript + Tailwind CSS + API Routes) alongside the complete **Python & Streamlit** academic/local analytics suite (`app.py`, `src/`, `tests/`).
+
+---
+
+## 🚀 Live Demo
+
+### RetailMind AI — Production Application
+**[Visit RetailMind AI → https://retailmind-ai-nine.vercel.app](https://retailmind-ai-nine.vercel.app)**
+
+The application is publicly accessible through its production deployment on Vercel:
+- **Production URL**: [https://retailmind-ai-nine.vercel.app](https://retailmind-ai-nine.vercel.app)
+- **Deployment Platform**: Vercel (`retailmind-ai` project, `web/` root directory)
+- **Production Stack**: Next.js 15.5 (App Router), React 19, TypeScript, Tailwind CSS, and serverless REST API routes (`/api/overview`, `/api/recommend`, `/api/support`, `/api/tickets`, `/api/pricing`, `/api/predict`, `/api/analytics`, `/api/research`, `/api/explorer`) powered by deterministic retail datasets and exported scikit-learn/XGBoost model artifacts.
+- **Quick Usage**: Open the live link above and use the left sidebar (or mobile menu drawer) to explore all 8 modules—including personalized TF-IDF + collaborative recommendations with XAI, `ORD-1002` order tracking, ethical dynamic pricing simulation, live purchase intent inference, interactive analytics exports, and research benchmarks.
 
 ---
 
 ## 📋 Table of Contents
+- [Live Demo](#-live-demo)
 - [Project Overview](#-project-overview)
 - [Problem Statement & Objectives](#-problem-statement--objectives)
 - [Key Features](#-key-features)
