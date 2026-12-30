@@ -123,13 +123,13 @@ export function HomeModule({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6">
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-7 min-w-0">
           <AreaLineChart
             title="📈 Monthly Revenue & Order Velocity (₹)"
             data={monthlyTrend.map((m) => ({ label: m.month, value: m.revenue }))}
           />
         </div>
-        <div className="lg:col-span-5 space-y-2.5">
+        <div className="lg:col-span-5 min-w-0 space-y-2.5">
           <div className="text-sm font-bold text-slate-900">🧠 AI-Powered Operational Insights</div>
           {insights.map((ins) => (
             <div key={ins.badge} className="rounded-xl border border-slate-200 border-l-4 border-l-blue-600 bg-white p-3.5 shadow-sm">
@@ -144,13 +144,13 @@ export function HomeModule({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-8">
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-5 min-w-0">
           <DonutChartCard
             title="🗂️ Category Revenue Share"
             slices={categoryShare.map((c) => ({ label: c.category, value: c.revenue }))}
           />
         </div>
-        <div className="lg:col-span-7 rounded-xl border border-slate-200 bg-white p-4 shadow-sm overflow-x-auto">
+        <div className="lg:col-span-7 min-w-0 rounded-xl border border-slate-200 bg-white p-4 shadow-sm overflow-x-auto">
           <div className="mb-3 text-sm font-bold text-slate-900">🧾 Recent Customer Transactions</div>
           <table className="w-full text-left text-xs">
             <thead>

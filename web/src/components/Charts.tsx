@@ -205,13 +205,14 @@ export function RocCurveChart({
         <line x1={pad} y1={h - pad} x2={w - pad} y2={pad} stroke="#cbd5e1" strokeDasharray="4 4" />
         <rect x={pad} y={pad} width={inner} height={innerH} fill="none" stroke="#e2e8f0" />
         {Object.entries(curves).map(([name, coords], idx) => {
-          const d = coords.fpr
-            .map((xVal, i) => {
-              const px = pad + xVal * inner;
-              const py = h - pad - coords.tpr[i] * innerH;
-              return `${i === 0 ? "M" : "L"} ${px.toFixed(1)} ${py.toFixed(1)}`;
-            })
-            .join(" ");
+          const len = Math.min(coords.fpr.length, coords.tpr.length);
+          const d = Array.from({ length: len }, (_, i) => {
+            const xVal = Number.isFinite(coords.fpr[i]) ? coords.fpr[i] : 0;
+            const yVal = Number.isFinite(coords.tpr[i]) ? coords.tpr[i] : 0;
+            const px = pad + xVal * inner;
+            const py = h - pad - yVal * innerH;
+            return `${i === 0 ? "M" : "L"} ${px.toFixed(1)} ${py.toFixed(1)}`;
+          }).join(" ");
           return <path key={name} d={d} fill="none" stroke={PALETTE[idx % PALETTE.length]} strokeWidth="2.2" />;
         })}
         <text x={w / 2} y={h - 10} textAnchor="middle" fontSize="10" fill="#64748b">False Positive Rate</text>
